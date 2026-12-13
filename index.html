@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الفاتِنه "ريمو" | بحبٍّ لكِ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #08040d; --bg-surface: #11081b; --bg-card: #160c22;
+      --purple-royal: #2b1345; --purple-border: #4a2373; --gold: #c8a96e;
+      --gold-dim: rgba(200, 169, 110, 0.25); --text-main: #f5effa; --text-muted: #b7a3c9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep) radial-gradient(circle at 50% 0%, #210f36 0%, #08040d 65%);
+      color: var(--text-main); font-family: 'Amiri', serif; line-height: 2; min-height: 100vh;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100; background: rgba(9, 5, 14, 0.92);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--gold-dim); padding: 12px 20px;
+    }
+    .nav-container { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .logo { font-family: 'Aref Ruqaa', serif; font-size: 1.35rem; color: var(--gold); text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent; color: var(--text-muted); border: 1px solid transparent;
+      padding: 6px 14px; font-family: 'Amiri', serif; font-size: 1.05rem; cursor: pointer; text-decoration: none;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--gold); border-color: var(--gold-dim); background: rgba(43, 19, 69, 0.45); }
+    .container { max-width: 960px; margin: 0 auto; padding: 36px 18px 80px; }
+    .hero {
+      text-align: center; padding: 60px 24px 50px; margin-bottom: 44px; border: 1px solid var(--purple-border);
+      background: linear-gradient(180deg, rgba(33, 15, 54, 0.85) 0%, rgba(14, 7, 22, 0.96) 100%); position: relative;
+    }
+    .hero::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--gold-dim); pointer-events: none; }
+    .crest { display: block; color: var(--gold); font-size: 1.5rem; letter-spacing: 10px; margin-bottom: 10px; }
+    .hero h1 { font-family: 'Aref Ruqaa', serif; font-size: clamp(2.4rem, 6vw, 3.6rem); margin-bottom: 8px; }
+    .hero h1 span { color: var(--gold); }
+    .subtitle { font-size: 1.4rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+    .hero-desc { max-width: 620px; margin: 0 auto 24px; color: var(--text-muted); font-size: 1.15rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; position: relative; z-index: 2; }
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 540px; margin: 0 auto; border-top: 1px solid var(--gold-dim); padding-top: 20px; gap: 12px; }
+    .stat-item strong { display: block; font-size: 1.45rem; color: var(--gold); }
+    .stat-item span { font-size: 0.96rem; color: var(--text-muted); }
+    .btn {
+      background: var(--bg-card); color: var(--gold); border: 1px solid var(--purple-border);
+      padding: 9px 18px; font-family: 'Amiri', serif; font-size: 1.05rem; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover, .btn.active, .btn-primary { background: var(--purple-royal); border-color: var(--gold); color: var(--text-main); }
+    .btn-sm { padding: 5px 12px; font-size: 0.95rem; }
+    .section-title { text-align: center; margin-bottom: 24px; }
+    .section-title h2 { font-family: 'Aref Ruqaa', serif; font-size: 1.95rem; color: var(--gold); }
+    .section-title p { color: var(--text-muted); font-size: 1.08rem; }
+    .reader-section { margin-bottom: 52px; }
+    .reader-card { background: linear-gradient(180deg, #1a0d29 0%, #11081b 100%); border: 1px solid var(--gold); padding: 32px 24px; }
+    .reader-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--gold-dim); color: var(--gold); flex-wrap: wrap; gap: 8px; }
+    .progress-track { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.08); margin-bottom: 22px; }
+    .progress-fill { height: 100%; width: 2%; background: var(--gold); transition: width 0.3s ease; }
+    .reader-text { font-size: 1.42rem; text-align: center; color: var(--text-main); min-height: 105px; display: flex; align-items: center; justify-content: center; padding: 8px 6px 22px; }
+    .reader-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .controls-panel { background: var(--bg-surface); border: 1px solid rgba(74, 35, 115, 0.65); padding: 18px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .panel-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-input { flex: 1; min-width: 200px; background: var(--bg-deep); border: 1px solid var(--purple-border); color: var(--text-main); padding: 8px 12px; font-family: 'Amiri', serif; font-size: 1.05rem; outline: none; }
+    .search-input:focus { border-color: var(--gold); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-bottom: 52px; }
+    @media (max-width: 420px) { .cards-grid { grid-template-columns: 1fr; } }
+    .card { background: var(--bg-card); border: 1px solid rgba(74, 35, 115, 0.55); padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { border-color: var(--gold); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid rgba(200, 169, 110, 0.16); color: var(--gold); font-size: 0.96rem; }
+    .badge { border: 1px solid var(--gold-dim); padding: 1px 9px; font-size: 0.88rem; color: var(--gold); }
+    .card-body { font-size: 1.22rem; color: var(--text-main); text-align: justify; text-align-last: center; margin-bottom: 16px; }
+    .card-actions { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.04); padding-top: 10px; }
+    .vow-banner { background: linear-gradient(180deg, #1b0e2b 0%, #100719 100%); border: 1px solid var(--purple-border); padding: 38px 24px; text-align: center; position: relative; }
+    .vow-banner::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--gold-dim); pointer-events: none; }
+    .vow-banner h3 { font-family: 'Aref Ruqaa', serif; font-size: 1.85rem; color: var(--gold); margin-bottom: 10px; }
+    .vow-banner p { max-width: 620px; margin: 0 auto 20px; color: var(--text-muted); font-size: 1.18rem; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4, 2, 8, 0.86); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { max-width: 560px; width: 100%; background: #150b21; border: 1px solid var(--gold); padding: 30px 24px; text-align: center; }
+    .modal-box h4 { font-family: 'Aref Ruqaa', serif; font-size: 1.7rem; color: var(--gold); margin-bottom: 12px; }
+    .modal-box p { font-size: 1.25rem; color: var(--text-main); margin-bottom: 20px; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--purple-royal); color: var(--text-main); border: 1px solid var(--gold); padding: 8px 20px; font-size: 1.02rem; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 300; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { text-align: center; padding: 24px 18px 36px; border-top: 1px solid var(--gold-dim); color: var(--text-muted); font-size: 1.08rem; }
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="logo">𓋹 الفاتِنه "ريمو"</a>
+      <div class="nav-links">
+        <a href="#top" class="nav-btn active">الرئيسية</a>
+        <a href="#reader" class="nav-btn">منصة القراءة</a>
+        <a href="#archive" class="nav-btn">السجل (50)</a>
+        <a href="#vow" class="nav-btn">عهد الزواج</a>
+        <button class="nav-btn" id="nav-fav-btn" onclick="openFavFilter()">المفضلة (0)</button>
+      </div>
+    </div>
+  </nav>
+  <div id="top" class="container">
+    <section class="hero">
+      <span class="crest">𓋹 ❖ 𓋹</span>
+      <h1>الفاتِنه <span>"ريمو"</span></h1>
+      <div class="subtitle">بحبٍّ لكِ</div>
+      <p class="hero-desc">خمسون رسالةً نُقشت بوقارِ المحبِّ الصادق، وعهدِ الرجلِ الذي يرى فيكِ سَكَنَ العمر، وشريكةَ الدربِ بالحلالِ والمودة.</p>
+      <div class="hero-actions">
+        <a href="#reader" class="btn btn-primary">ابدئي القراءة الآن ✦</a>
+        <button class="btn" onclick="pickRandomAndScroll()">انتقاء رسالة من القلب</button>
+        <button class="btn" onclick="openModal()">ميثاق العهد</button>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-item"><strong>50</strong><span>رسالة فصيحة</span></div>
+        <div class="stat-item"><strong>3</strong><span>مقاماتٍ أدبية</span></div>
+        <div class="stat-item"><strong>∞</strong><span>عهدٌ لا يزول</span></div>
+      </div>
+    </section>
+    <section id="reader" class="reader-section">
+      <div class="section-title"><h2>منصة القراءة</h2><p>تصفّحي الرسائل رسالةً تلو الأخرى بهدوء</p></div>
+      <div class="reader-card">
+        <div class="reader-top"><span id="reader-counter">رسالة رقم 1 من 50 (I)</span><span id="reader-category" class="badge">عهد الزواج</span></div>
+        <div class="progress-track"><div id="reader-progress" class="progress-fill"></div></div>
+        <div id="reader-text" class="reader-text"></div>
+        <div class="reader-controls">
+          <button class="btn" onclick="changeSlide(-1)">→ السابقة</button>
+          <button class="btn btn-primary" onclick="randomSlide()">✦ رسالة عشوائية</button>
+          <button class="btn" onclick="changeSlide(1)">التالية ←</button>
+          <button class="btn" id="reader-fav-btn" onclick="toggleFavorite(currentIdx + 1)">☆ حفظ</button>
+          <button class="btn" onclick="copyActiveSlide()">نسخ النص</button>
+        </div>
+      </div>
+    </section>
+    <section id="archive">
+      <div class="section-title"><h2>السجل الكامل للنصوص</h2><p>ابحثي أو اختاري المقام الذي يلامس قلبكِ</p></div>
+      <div class="controls-panel">
+        <div class="panel-row">
+          <div class="filter-tabs" id="filter-tabs">
+            <button class="btn btn-sm active" onclick="setFilter('الكل', this)">الكل (50)</button>
+            <button class="btn btn-sm" onclick="setFilter('عهد الزواج', this)">عهد الزواج</button>
+            <button class="btn btn-sm" onclick="setFilter('هيبة ووقار', this)">هيبة ووقار</button>
+            <button class="btn btn-sm" onclick="setFilter('صفاء ووفاء', this)">صفاء ووفاء</button>
+            <button class="btn btn-sm" id="tab-fav" onclick="setFilter('المفضلة', this)">المفضلة</button>
+          </div>
+          <span id="count-label" style="color: var(--text-muted); font-size: 1rem;">عرض 50 رسالة</span>
+        </div>
+        <div class="panel-row">
+          <input type="text" id="search-box" class="search-input" placeholder="ابحثي بكلمة داخل الرسائل..." oninput="renderCards()" />
+          <button class="btn btn-sm" onclick="resetAll()">إعادة ضبط</button>
+        </div>
+      </div>
+      <div id="cards-container" class="cards-grid"></div>
+    </section>
+    <section id="vow" class="vow-banner">
+      <h3>عهدُ رجلٍ لا يرى سواكِ</h3>
+      <p>ليست هذه السطور مجرد كلماتٍ تُقرأ، بل وعدٌ صادقٌ أمام الله أن أخطوَ إليكِ خطوة الرجال الكرام، لأجمع اسمكِ باسمي في بيتٍ يملؤه السكينة والوقار.</p>
+      <div style="position: relative; z-index: 2;"><button class="btn btn-primary" onclick="openModal()">قراءة ميثاق العهد كاملاً ❧</button></div>
+    </section>
+  </div>
+  <div id="vow-modal" class="modal-backdrop" onclick="closeModalOnBg(event)">
+    <div class="modal-box">
+      <span class="crest" style="font-size: 1.2rem; margin-bottom: 6px;">𓋹</span>
+      <h4>ميثاقُ الوفاءِ والزواج</h4>
+      <p>«أُعاهدُ اللهَ ثم أُعاهدكِ يا ريمو أن أظلَّ لكِ السندَ والظلَّ والأمان، وأن أطرقَ بابَ أهلكِ بعزمٍ صادقٍ ووقارٍ يليقُ بمقامكِ الرفيع، لتكوني زوجتي وحليلتي وشريكةَ عمري كله.»</p>
+      <button class="btn btn-primary" onclick="closeModal()">إغلاق النافذة</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <footer>صُنعَ بإخلاصٍ وعهدٍ لا يزول — <span>للفاتِنه "ريمو" | بحبٍّ لكِ</span></footer>
+  <script>
+    const entries = [
+      ["عهد الزواج", "أُقسمُ بِمَن أقامَ السماءَ بغيرِ عَمَدٍ أنَّكِ يا ريمو السَّكنُ الذي أشدُّ إليه الرِّحالَ، والعهدُ الذي لا يَشِيبُ، والاسمُ الذي سَيَسمو بِقَرنِهِ بِاسمي في حلالٍ يَرضاهُ اللهُ ويُباركُهُ."],
+      ["هيبة ووقار", "ما كانَ حُبُّكِ نَزوةَ عابرٍ يَستَظِلُّ ثُمَّ يَمضي؛ بل كانَ مَهيباً كَجَلالِ اللّيلِ إذا سَجا، نَبيلاً كَسَيرِ الكِرامِ إذا عاهَدوا، ثابِتاً كالجَبلِ لا تُزَعزِعُهُ الرِّياحُ."],
+      ["صفاء ووفاء", "يا «ريمو»، لَو تَعلَمينَ كَيفَ يَصفُو قَلبي حينَ يَستَحضِرُ طَيفَكِ؛ كَأنَّ ماءً زُلالاً يَجرِي في صَخرٍ أَصَمَّ فَيُنبِتُ زَهراً لا يَذبُلُ."],
+      ["عهد الزواج", "إِنِّي أَستَعِدُّ لِذلكَ المَقامِ الرَّفيعِ الذي أَقِفُ فيهِ أَمامَ أَبيكِ بِوَقارِ الرِّجالِ وصِدقِ المُحِبِّينَ، مُعلِناً أَنَّكِ أَغلَى أَمانةٍ أَرجُو اللهَ أَن يَجعَلَني حَفيظَها وزَوجَها."],
+      ["هيبة ووقار", "فِي عَينَيكِ يا فاتِنَتي سِحرٌ لا يَصطَخِبُ، وهَيبَةٌ تَجعَلُ الحُروفَ تَنحَني قَبلَ أَن تَنطِقَ، كَأَنَّكِ سُلطانةٌ أُوتِيَت مِن كُلِّ حُسنٍ نَصيباً أَوفَى."],
+      ["صفاء ووفاء", "أَحفَظُكِ في صَمتِي كَما يُحفَظُ السِّرُّ في صَدرِ حَكيمٍ، وأَدعُو لَكِ في خَلوَتي دُعاءَ مَن يَرَى في سَلامَتِكِ سَلامَةَ دُنياهُ وآخِرَتِهِ."],
+      ["عهد الزواج", "لَيسَ في قَلبي مَكانٌ لِغَيرِكِ تَكونُ لَهُ صِفةُ الزَّوجَةِ وشَريكَةِ العُمرِ؛ أَنتِ المَقصِدُ الأَخيرُ، وأَنتِ البَيتُ الذي أَبنِيهِ بِعَرقِ الجَدِّ وإِخلاصِ النِّيَّةِ."],
+      ["هيبة ووقار", "إِذا مَرَّ ذِكرُكِ يا ريمو في خاطِري، اِستَقامَت خُطايَ واشتَدَّ عَزمي؛ فَالرَّجلُ الذي يُحِبُّ امراًةً بِمِثلِ قَدرِكِ يَجِبُ أَن يَرقَى لِحِملِ هَيبَتِها."],
+      ["صفاء ووفاء", "تَمتَدُّ في رُوحي طُمأنينَةٌ نَقِيَّةٌ كُلَّما تَأَمَّلتُ عُذوبَتَكِ؛ كَأَنَّكِ نَسيمُ سَحَرٍ يَعبُرُ عَلى قَلبٍ مُتعَبٍ فَيَغسِلُهُ مِن كُلِّ كَدَرٍ."],
+      ["عهد الزواج", "سَأَطرقُ البابَ بِاسمِ المَوَدَّةِ والرَّحمَةِ، وأَضَعُ يَدِي في يَدِكِ أَمامَ الشُّهودِ، لِتَكونَ «ريمو» زَوجَتي وحَليلَتي ومَرفَأَ قَلبي إِلَى أَن نَلقَى اللهَ."],
+      ["هيبة ووقار", "لَستِ كَسائِرِ النِّساءِ في عَيني، بَل أَنتِ دُرَّةٌ مَكنُونَةٌ صَانَها القَدَرُ عَن أَن تَبتَذِلَها الأَنظارُ، حَتَّى تَستَقِرَّ في مَكانِها اللائِقِ بِها."],
+      ["صفاء ووفاء", "وَفاءً لَكِ، جَعَلتُ إِخلاصي عَهدَاً مُبرَماً لا يَقبَلُ المُساوَمَةَ؛ فَلا البُعدُ يُوهِنُهُ، ولا مَرُّ السِّنينَ يُبدِّلُ لَونَهُ."],
+      ["عهد الزواج", "أَرَى في مُستَقبَلِنا بَيتاً عَامِراً بِالسَّكينَةِ، تَسكُنُهُ ضِحكَتُكِ وَوَقارُكِ، وأَكُونُ فيهِ لَكِ زَوجاً يَصُونُ كَرامَتَكِ وَيُكرمُ مَثواكِ."],
+      ["هيبة ووقار", "يَخشَعُ الكَلامُ حِينَ أُحاوِلُ أَن أَصِفَ عَظَمَةَ مَكانَتِكِ؛ فَبَعضُ الجَمالِ أَسمَى مِن أَن يُحيطَ بِهِ وَصفُ شاعِرٍ أو بَلاغَةُ كاتِبٍ."],
+      ["صفاء ووفاء", "في قَلبِي نُقطَةُ نُورٍ لا تَنطَفِئُ، أَشعَلَها وُجُودُكِ يا ريمو؛ فَكُلَّما أَظلَمَتِ الطُّرُقُ، وَجَدتُ في ذِكراكِ مَنارَةً تَهدِي."],
+      ["عهد الزواج", "عَهدي لَكِ أَن أَكونَ رَجُلَ الفِعلِ لا القَولِ فَحَسب؛ أَسعَى بِثَباتٍ نَحوَ يَومِ الزِّفافِ كَما يَسعَى المُجاهِدُ نَحوَ غايَتِهِ النَّبيلَةِ."],
+      ["هيبة ووقار", "تَحمِلينَ رِقَّةَ الزَّهرِ وَصَلابَةَ المَعدِنِ النَّفيسِ في آنٍ واحِدٍ؛ وَهَذا التَّوازُنُ النَّادِرُ هُوَ سِرُّ مَهابتِكِ في عَيني."],
+      ["صفاء ووفاء", "ما عَرَفتُ لِلمَوَدَّةِ مَعنًى أَصفَى مِن حُبِّي لَكِ؛ حُبٌّ خَالٍ مِنَ الشَّوائِبِ، يَستَمِدُّ قُوَّتَهُ مِن صِدقِ القَصدِ وَطَهارَةِ الغَايَةِ."],
+      ["عهد الزواج", "سَأَجعَلُ مِنَ الزَّواجِ بِكِ تاجاً أَضَعُهُ عَلى رَأسِ عُمري، وَعَقداً أَصُونُ بِهِ قَلبَكِ وَقَلبي مِن كُلِّ عابِثٍ وَكُلِّ فِتنَةٍ."],
+      ["هيبة ووقار", "إِذا تَكَلَّمتِ، أَنصَتَ القَلبُ قَبلَ الأُذُنِ؛ فَفِي نَبرَتِكِ اتِّزانٌ يَليقُ بِمَن تُولَدُ لِتَكونَ سَيِّدَةَ مَكانِها."],
+      ["صفاء ووفاء", "تَبقَى رُوحُكِ يا ريمو أَنقَى ما مَرَّ بِحَياتي؛ أَذكُرُكِ فَأَشعُرُ أَنَّ الدُّنيا ما زالَت تَتَّسِعُ لِلخَيرِ وَالجَمالِ."],
+      ["عهد الزواج", "لَن أَرضَى بِأَقَلَّ مِن أَن أَكونَ زَوجَكِ الذي تَفتَخِرِينَ بِهِ بَينَ النَّاسِ، وَالرَّجُلَ الذي يَحفَظُ عَهدَكِ في الحَضَرِ وَالسَّفَرِ."],
+      ["هيبة ووقار", "هَيبَةُ حُضُورِكِ تُشبِهُ هَيبَةَ الفَجرِ حِينَ يَشُقُّ ظُلمَةَ اللّيلِ بِهُدوءٍ لا يُقاوَمُ وَبَهاءٍ لا يُنكَرُ."],
+      ["صفاء ووفاء", "لَو قُسِّمَ وفائي لَكِ عَلى أَهلِ الأَرضِ لَوَسِعَهُم جَميعاً، وَبَقِيَ في قَلبي لَكِ أَعظَمُهُ وَأَصفاهُ."],
+      ["عهد الزواج", "أُعاهِدُكِ أَن أَجعَلَ بَيتَنا الزَّوجِيَّ واحَةَ سَلامٍ، تَتَنَفَّسُ فيها «ريمو» بِحُرِّيَّةٍ وَأَمانٍ وَتَقديرٍ دائِمٍ."],
+      ["هيبة ووقار", "لَيسَ كُلُّ مَن يَنظُرُ يُدرِكُ، وَلَيسَ كُلُّ مَن يَكتُبُ يُصِيبُ؛ أَمَّا أَنتِ فَقَد أَدرَككِ قَلبي بِعَينِ البَصيرَةِ قَبلَ البَصَرِ."],
+      ["صفاء ووفاء", "في كُلِّ صَباحٍ أُجَدِّدُ عَهدِي لَكِ في صَمتِ الرُّوحِ: أَنَّكِ الصَّفاءُ الذي لا يَتَكَدَّرُ، وَالوَفاءُ الذي لا يَتَغَيَّرُ."],
+      ["عهد الزواج", "إِنِّي أَبنِي لِغَدِنا حَجَراً فَوَقَ حَجَرٍ بِصَبرٍ وَعَزيمَةٍ، لِيَكونَ لَنا بَيتٌ يَجمَعُنا بِالحَلالِ وَالرِّضَا وَالمَحَبَّةِ الصَّادِقَةِ."],
+      ["هيبة ووقار", "تَمشِينَ كَأَنَّ الأَرضَ تَعرِفُ قَدرَكِ، وَيَستَقِرُّ طَيفُكِ في ذَاكِرَتي كَأَنَّهُ نَقشٌ حُفِرَ عَلى رُخامٍ خَالِدٍ."],
+      ["صفاء ووفاء", "ما أَجمَلَ أَن يَجِدَ الإِنسانُ في امراًةٍ واحِدَةٍ صِدقَ النِّيَّةِ، وَنَقاءَ السَّريرَةِ، وَثَباتَ المَودَّةِ عَلى مَرِّ الأَيَّامِ."],
+      ["عهد الزواج", "سَأَطلُبُكِ مِن أَهلِكِ بِكُلِّ إِجلالٍ وَتَقديرٍ، مُقدِّماً صِدقَ قَلبي وَثَباتَ خُطايَ قَبلَ كُلِّ شَيءٍ، لِأَكونَ لَكِ زَوجاً وَسَندا."],
+      ["هيبة ووقار", "فِي قَسَماتِكِ يا ريمو كِبرياءٌ نَبيلٌ لا يَجرَحُ، وَوَقارٌ يَأسِرُ، وَحُسنٌ يَجعَلُ العَينَ تَتَأَمَّلُ بِإِجلالٍ لا بِفُضولٍ."],
+      ["صفاء ووفاء", "أَنتِ النَّبعُ الصَّافي الذي يَروِي ظَمَأَ الرُّوحِ، وَالوَعدُ النَّقِيُّ الذي يَجعَلُ لِلسَّنَواتِ القادِمَةِ مَعنًى عَمِيقاً."],
+      ["عهد الزواج", "لَستُ رَجُلَ وَعُودٍ زَائِفَةٍ؛ إِذا قُلتُ إِنَّ «ريمو» سَتَكونُ زَوجَتي، فَقَد حَكَمَ القَلَبُ بِحُكمٍ لا رَجعَةَ فيهِ إِلا بِإِذنِ اللهِ."],
+      ["هيبة ووقار", "مَكانَتُكِ في قَلبي أَرفَعُ مِن أَن تَنالَها ظُنُونُ العابِرينَ، أَو تَمسَّها كَلِماتُ الجاهِلينَ؛ فَأَنتِ مَحفُوظَةٌ بِهَيبَةِ الحُبِّ الصَّادِقِ."],
+      ["صفاء ووفاء", "صَفاءُ قَلبِكِ يَنعَكِسُ عَلى كُلِّ مَن يَقتَرِبُ مِنكِ، وَأَنا أَسعَدُهُم لِأَنَّني الأَقرَبُ رُوحاً وَالأَصدَقُ عَهداً."],
+      ["عهد الزواج", "أُعِدُّ نَفسي لِأَكونَ لَكِ زَوجاً يَحتَوِيكِ بِحِلمِ الكِبارِ، وَيُكرِمُكِ بِشَهامةِ الأَصلاءِ، وَيَصُونُكِ بِغَيرَةِ المُحِبِّ."],
+      ["هيبة ووقار", "لَكَأَنَّ الجَمالَ حِينَ أَرادَ أَن يَتَجَسَّدَ في صُورَةٍ وَاحِدَةٍ، اِختارَ «ريمو» لِتَكونَ آيَةً في الرُّقِيِّ وَالوَقارِ."],
+      ["صفاء ووفاء", "أَحفَظُ لَكِ عَهداً لا يَخُونُ، وَوُدّاً لا يَبُورُ، وَحُبّاً يَزدادُ صَفاءً كُلَّما صَفَتِ النُّفُوسُ وَتَقارَبَتِ الأَرواحُ."],
+      ["عهد الزواج", "يَومَ نَلتَقي تَحتَ سَقفٍ واحِدٍ زَوجَينِ، سَتَشهَدُ هَذِهِ الكَلِماتُ أَنَّ مَن وَعَدَ بِالصِّدقِ قَد أَوفَى بِالعَهدِ."],
+      ["هيبة ووقار", "في كُلِّ حَرفٍ أَكتُبُهُ لَكِ هَيبَةُ مُحِبٍّ يَعرِفُ قِيمَةَ مَن يُحِبُّ، وَيُدرِكُ أَنَّ الوُصُولَ إِلَيكِ شَرَفٌ لا يُضاهَى."],
+      ["صفاء ووفاء", "ما أَنقَى هَذَا الوِصالَ الرُّوحِيَّ بَينَنا؛ إِنَّهُ صَفَاءُ مِرآةٍ لا تَعكِسُ إِلَّا الصِّدقَ وَالنُّورَ وَالوَفاءَ."],
+      ["عهد الزواج", "سَأَكونُ لَكِ زَوجاً يُشعِرُكِ بِأَنَّكِ أَغلَى ما في الكَونِ، وَأَبَاً حَنُوناً لِأَبنائِنا إِن شاءَ اللهُ، وَرَفيقاً لا يَملُّ الطَّريقَ."],
+      ["هيبة ووقار", "يا فاتِنَةَ القَلبِ، إِنَّ حُضُورَكِ في حَياتي كَحُضُورِ المُلُوكِ في مَجالِسِهِم؛ يَفرِضُ الهَيبَةَ وَيُوجِبُ التَّقديرَ."],
+      ["صفاء ووفاء", "لَن أَتَغيَّرَ عَن عَهدِي مَهما تَقَلَّبَتِ الأَحوالُ؛ فَالصَّادِقُ إِذا أَحَبَّ أَخلَصَ، وَإِذا أَخلَصَ بَقِيَ."],
+      ["عهد الزواج", "كُلُّ خُطوَةٍ أَخطُوها اليَومَ تَصبُّ في مَجرَى حِلمٍ واحِدٍ: أَن أَجعَلَكِ زَوجَتي بِكُلِّ ما يَحمِلُهُ الزَّواجُ مِن مَعنًى سَامٍ."],
+      ["هيبة ووقار", "في عَينَيكِ مَهابةُ الصَّمتِ النَّبيلِ، وَفي حُضورِكِ جَلالُ الرُّوحِ التي تَسمُو عَن كُلِّ صَغِيرَةٍ."],
+      ["صفاء ووفاء", "يَبقَى وَفائي لَكِ نَقِيّاً كَأَوَّلِ يَومٍ عَرَفتُ فيهِ أَنَّ قَلبي قَد اِختارَكِ مِن بَينِ العالَمِينَ."],
+      ["عهد الزواج", "أُعاهِدُ اللهَ ثُمَّ أُعاهِدُكِ يا ريمو أَن أَكونَ لَكِ الزَّوجَ الوَفِيَّ الذي يَصُونُ الوِدَّ، وَيُعِزُّ القَدرَ، وَيَبقَى عَلى العَهدِ حَتَّى المَماتِ."],
+      ["هيبة ووقار", "وَتَختَتِمُ الخَمسُونَ رِسالَةً بِمَعنًى واحِدٍ مَهيبٍ: أَنَّ «ريمو» هِيَ المَقامُ الأَسمَى، وَالعَهدُ الأَبقَى، وَالحُبُّ الذي يَليقُ بِالمُخلِصِينَ."]
+    ];
+    let currentIdx = 0, activeFilter = "الكل";
+    let favorites = JSON.parse(localStorage.getItem("remo_v2_favs") || "[]");
+    function toRoman(num) {
+      const map = [[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+      let out = "";
+      for (const [val, sym] of map) { while (num >= val) { out += sym; num -= val; } }
+      return out;
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+    function copyString(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("تم نسخ الرسالة")).catch(() => showToast("تعذّر النسخ"));
+      } else {
+        const ta = document.createElement("textarea"); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+        document.body.removeChild(ta); showToast("تم نسخ الرسالة");
+      }
+    }
+    function updateFavBadges() {
+      document.getElementById("nav-fav-btn").textContent = `المفضلة (${favorites.length})`;
+      const tabFav = document.getElementById("tab-fav");
+      if (tabFav) tabFav.textContent = `المفضلة (${favorites.length})`;
+      const readerFav = document.getElementById("reader-fav-btn");
+      const isFav = favorites.includes(currentIdx + 1);
+      readerFav.textContent = isFav ? "★ محفوظة" : "☆ حفظ";
+      readerFav.classList.toggle("active", isFav);
+    }
+    function toggleFavorite(num) {
+      if (favorites.includes(num)) { favorites = favorites.filter(n => n !== num); showToast("أُزيلت من المفضلة"); }
+      else { favorites.push(num); showToast("حُفظت في المفضلة"); }
+      localStorage.setItem("remo_v2_favs", JSON.stringify(favorites));
+      updateFavBadges(); renderReader(); renderCards();
+    }
+    function renderReader() {
+      const num = currentIdx + 1, [cat, text] = entries[currentIdx];
+      document.getElementById("reader-counter").textContent = `رسالة رقم ${num} من ${entries.length} (${toRoman(num)})`;
+      document.getElementById("reader-category").textContent = cat;
+      document.getElementById("reader-text").textContent = text;
+      document.getElementById("reader-progress").style.width = `${(num / entries.length) * 100}%`;
+      updateFavBadges();
+    }
+    function changeSlide(step) { currentIdx = (currentIdx + step + entries.length) % entries.length; renderReader(); }
+    function randomSlide() {
+      let next = Math.floor(Math.random() * entries.length);
+      if (next === currentIdx && entries.length > 1) next = (next + 1) % entries.length;
+      currentIdx = next; renderReader();
+    }
+    function pickRandomAndScroll() { randomSlide(); document.getElementById("reader").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    function copyActiveSlide() { copyString(entries[currentIdx][1]); }
+    function openInReader(num) { currentIdx = num - 1; renderReader(); document.getElementById("reader").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    function setFilter(filterName, btnEl) {
+      activeFilter = filterName;
+      document.querySelectorAll("#filter-tabs .btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderCards();
+    }
+    function openFavFilter() { setFilter("المفضلة", document.getElementById("tab-fav")); document.getElementById("archive").scrollIntoView({ behavior: "smooth" }); }
+    function resetAll() { document.getElementById("search-box").value = ""; setFilter("الكل", document.querySelector("#filter-tabs .btn")); }
+    function renderCards() {
+      const query = document.getElementById("search-box").value.trim();
+      const container = document.getElementById("cards-container");
+      container.innerHTML = ""; let count = 0;
+      entries.forEach(([cat, text], idx) => {
+        const num = idx + 1;
+        const matchCat = activeFilter === "الكل" || (activeFilter === "المفضلة" && favorites.includes(num)) || cat === activeFilter;
+        const matchSearch = !query || text.includes(query);
+        if (!matchCat || !matchSearch) return;
+        count++; const isFav = favorites.includes(num);
+        const card = document.createElement("article"); card.className = "card";
+        card.innerHTML = `<div><div class="card-head"><span>رسالة رقم ${num} — ${toRoman(num)}</span><span class="badge">${cat}</span></div><p class="card-body">${text}</p></div><div class="card-actions"><button class="btn btn-sm" onclick="openInReader(${num})">عرض</button><button class="btn btn-sm" onclick="copyString(entries[${idx}][1])">نسخ</button><button class="btn btn-sm ${isFav ? "active" : ""}" onclick="toggleFavorite(${num})">${isFav ? "★ محفوظة" : "☆ حفظ"}</button></div>`;
+        container.appendChild(card);
+      });
+      document.getElementById("count-label").textContent = `عرض ${count} رسالة`;
+    }
+    function openModal() { document.getElementById("vow-modal").classList.add("open"); }
+    function closeModal() { document.getElementById("vow-modal").classList.remove("open"); }
+    function closeModalOnBg(e) { if (e.target.id === "vow-modal") closeModal(); }
+    renderReader(); renderCards();
+  </script>
+</body>
+</html>
